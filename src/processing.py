@@ -44,9 +44,9 @@ def clean_data(df):
     # Remove duplicates
     df = df.drop_duplicates()
 
-    # Remove outliers only from numeric columns (excluding price)
-    num_cols = df.drop("price", axis=1).select_dtypes(include="number").columns
-    df = remove_outliers_iqr(df, num_cols)
+    # # Remove outliers only from numeric columns (excluding price)
+    # num_cols = df.drop("price", axis=1).select_dtypes(include="number").columns
+    # df = remove_outliers_iqr(df, num_cols)
 
     print("✅ Cleaning completed\n")
     return df
@@ -94,7 +94,8 @@ def encode_data(df):
         "guestroom",
         "basement",
         "hotwaterheating",
-        "airconditioning"
+        "airconditioning",
+        "is_premium_location"
     ], drop_first=True, dtype=int)
 
     print("✅ Encoding completed\n")

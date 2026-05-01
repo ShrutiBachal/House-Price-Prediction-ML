@@ -1,0 +1,4 @@
+Model Evaluation Results
+========================
+Linear Regression: MSE = 1907255208221.30, R2 = 0.6227
+Random Forest    : MSE = 1977358639590.63, R2 = 0.6088

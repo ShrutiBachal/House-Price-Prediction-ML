@@ -9,3 +9,6 @@ __pycache__/
 
 # Env variables
 .env
+
+# Models
+models/
