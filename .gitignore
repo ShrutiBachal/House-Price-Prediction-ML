@@ -1,2 +1,11 @@
 # Venv
 house_price_venv/
+
+# Data
+data/
+
+# Pycache
+__pycache__/
+
+# Env variables
+.env
