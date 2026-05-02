@@ -9,6 +9,7 @@ MODEL_PATH = "models/best_model.pkl"
 def main():
     df = load_data(RAW_PATH)
     df = clean_data(df)
+    generate_correlation_heatmap(df)
     df = feature_engineering(df)
     df = encode_data(df)
     save_data(df, PROCESSED_PATH)

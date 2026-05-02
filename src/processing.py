@@ -5,6 +5,8 @@
 import pandas as pd
 import numpy as np
 import os
+import seaborn as sns
+import matplotlib.pyplot as plt
 
 
 # ------------------------------
@@ -112,3 +114,19 @@ def save_data(df, path):
     df.to_csv(path, index=False)
 
     print(f"✅ Saved to {path}\n")
+
+
+# ------------------------------
+# VISUALIZATION
+# ------------------------------
+def generate_correlation_heatmap(df):
+    print("📊 Generating correlation heatmap...")
+    plt.figure(figsize=(12, 10))
+    numeric_df = df.select_dtypes(include=[np.number])
+    sns.heatmap(numeric_df.corr(), annot=True, fmt=".2f", cmap="coolwarm", cbar=True)
+    plt.title("Feature Correlation Heatmap")
+    plt.tight_layout()
+    os.makedirs("outputs", exist_ok=True)
+    plt.savefig("outputs/correlation_heatmap.png")
+    plt.close()
+    print("✅ Heatmap saved to outputs/correlation_heatmap.png\n")
