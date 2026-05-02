@@ -8,11 +8,25 @@ import joblib
 import os
 
 
+import matplotlib.pyplot as plt
+
 def evaluate_model(model, X_test, y_test, name):
     y_pred = model.predict(X_test)
     mse = mean_squared_error(y_test, y_pred)
     r2 = r2_score(y_test, y_pred)
     print(f"[{name}] MSE: {mse:.2f} | R2: {r2:.4f}")
+
+    # Visualization: Actual vs Predicted
+    plt.figure(figsize=(6,6))
+    plt.scatter(y_test, y_pred, alpha=0.5)
+    plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--')
+    plt.xlabel("Actual Price")
+    plt.ylabel("Predicted Price")
+    plt.title(f"{name} - Actual vs Predicted")
+    os.makedirs("outputs", exist_ok=True)
+    plt.savefig(f"outputs/{name.lower().replace(' ', '_')}_actual_vs_predicted.png")
+    plt.close()
+
     return r2, mse
 
 def save_model(model, path):
@@ -105,15 +119,25 @@ def train(PROCESSED_PATH, MODEL_PATH):
     # SELECT BEST MODEL
     # ------------------------------
     if lr_r2 > rf_r2:
-        best_model = lr
+        bundle = {
+            "model": lr,
+            "scaler": scaler,
+            "model_type": "lr",
+            "lr_features": lr_features
+        }
         print("\n🏆 Best Model: Linear Regression")
     else:
-        best_model = rf
+        bundle = {
+            "model": rf,
+            "scaler": None,
+            "model_type": "rf",
+            "rf_features": rf_features
+        }
         print("\n🏆 Best Model: Random Forest")
 
     # ------------------------------
     # SAVE MODEL
     # ------------------------------
-    save_model(best_model, MODEL_PATH)
+    save_model(bundle, MODEL_PATH)
 
     print("\n🚀 Training completed successfully!")

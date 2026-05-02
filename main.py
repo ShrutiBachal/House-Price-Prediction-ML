@@ -1,5 +1,6 @@
 from src.processing import *
 from src.train import *
+from src.predict import *
 
 RAW_PATH = "data/raw/housing.csv"
 PROCESSED_PATH = "data/processed/processed_data.csv"
@@ -15,6 +16,26 @@ def main():
     # Train model
     train(PROCESSED_PATH, MODEL_PATH)
 
+    new_house = {
+        "area": 1500,
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "stories": 2,
+        "parking": 1,
+        "mainroad": "yes",
+        "guestroom": "no",
+        "basement": "yes",
+        "hotwaterheating": "no",
+        "airconditioning": "yes",
+        "prefarea": "yes",
+        "furnishingstatus": "semi-furnished"
+    }
+
+    price = predict_price(new_house)
+
+    print("\n💰 Predicted Price:", round(price, 2))
+
+    visualize_prediction(price)
 
 if __name__ == "__main__":
     main()
